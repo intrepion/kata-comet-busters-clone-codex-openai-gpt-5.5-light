@@ -1,0 +1,2 @@
+# Meteor Breakers authored coverage
+Run npm ci at the repository root and npm ci --prefix .github/meteor-coverage. Install Chromium with npx --prefix .github/meteor-coverage playwright install --only-shell chromium, or set METEOR_BREAKERS_CHROMIUM to an existing matching executable. Run npm run --prefix .github/meteor-coverage report to measure all authored runtime TypeScript, including browser gameplay, audio cue scheduling, and save recovery. Add -- --uninstrumented to run the same scenarios without instrumentation. This is opt-in and does not modify CI or deployment.
