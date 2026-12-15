@@ -21,3 +21,11 @@ jobs:
       - run: npm run test
       - run: npm run build
       - run: node scripts/verify-arcade.mjs
+      - name: Report authored browser coverage
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          npm ci --prefix .github/meteor-coverage --ignore-scripts
+          npx --prefix .github/meteor-coverage --no-install playwright install --with-deps --only-shell chromium
+          npm run --prefix .github/meteor-coverage report
+          npm run --prefix .github/meteor-coverage report -- --uninstrumented
